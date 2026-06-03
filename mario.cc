@@ -72,7 +72,7 @@ void Mario::update(pro2::Window&           window,
                    const vector<Platform>& platforms,
                    std::vector<Coin>&      coins) {
     last_pos_ = pos_;
-    if (window.is_key_down(jump_key_)) {
+    if (window.is_key_down(jump_key_) || window.is_key_down(17)) {
         jump();
     }
 

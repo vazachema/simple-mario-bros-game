@@ -25,7 +25,7 @@ class Coin {
         pos_.y = y;
     }
 
-    bool is_claimed() {
+    bool is_claimed() const{
         return claimed;
     }
 
@@ -38,6 +38,15 @@ class Coin {
             }
         }
         return claimed;
+    }
+
+    pro2::Rect get_rect() const{
+        return {pos_.x - coin_sprite_normal_[0].size(), pos_.y + coin_sprite_normal_.size(),
+                pos_.x + coin_sprite_normal_[0].size(), pos_.y - coin_sprite_normal_.size()};
+    }
+
+    pro2::Pt get_chunk() const{
+        return {pos_.x & ~(512 - 1), pos_.y & ~(512 - 1)};
     }
 
  private:

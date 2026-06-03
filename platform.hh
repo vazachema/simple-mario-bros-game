@@ -2,14 +2,14 @@
 #define PLATFORM_HH
 
 #include <vector>
-#include "window.hh"
 #include "assert.hh"
+#include "window.hh"
 
 class Platform {
  private:
     int left_, right_, top_, bottom_;
 
-	static const std::vector<std::vector<int>> platform_texture_;
+    static const std::vector<std::vector<int>> platform_texture_;
 
  public:
     Platform() : left_(0), right_(0), top_(0), bottom_(0) {}
@@ -33,6 +33,13 @@ class Platform {
 
     pro2::Rect get_rect() const {
         return {left_, top_, right_, bottom_};
+    }
+
+    pro2::Pt get_chunk() const {
+        int cx = (left_ + right_) / 2;
+        int cy = (top_ + bottom_) / 2;
+
+        return {cx & ~(512 - 1), cy & ~(512 - 1)};
     }
 };
 

@@ -2,18 +2,19 @@
 #define GAME_HH
 
 #include <vector>
-#include "mario.hh"
 #include "coin.hh"
+#include "finder.hh"
+#include "mario.hh"
 #include "platform.hh"
 #include "window.hh"
 
 class Game {
     Mario                 mario_;
-    Mario                 mario2_;
     std::vector<Platform> platforms_;
-    std::vector<Coin> coins_;
-
-    bool finished_;
+    std::vector<Coin>     coins_;
+    Finder<Platform>      platform_finder_;
+    Finder<Coin>          coin_finder_;
+    bool                  finished_;
 
     void process_keys(pro2::Window& window);
     void update_objects(pro2::Window& window);
